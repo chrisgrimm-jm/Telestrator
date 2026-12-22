@@ -125,7 +125,7 @@
     };
     if (name) join.style.display = 'none';
 
-    // --- Program feed, at a low frame rate: there may be 20 phones on the Wi-Fi ---
+    // --- Program feed, at up to 60 fps (the Settings capture rate is the ceiling) ---
     const videoFeed = document.getElementById('video-feed');
     let feedAttached = false;
     function detach() {
@@ -138,7 +138,7 @@
         const running = data.current !== null && data.current !== undefined;
         if (running && !feedAttached) {
           feedAttached = true;
-          videoFeed.src = '/video/stream?fps=10';
+          videoFeed.src = '/video/stream?fps=60';
         } else if (!running && feedAttached) detach();
       } catch (e) { /* retry on next poll */ }
     }
