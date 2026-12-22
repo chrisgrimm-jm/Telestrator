@@ -320,6 +320,12 @@
         </div>
         <div class="url-item">
           <div>
+            <div class="url-label">Camera ops &mdash; program feed with tally on their phone</div>
+            <div class="url-value" id="cam-url">on the watch port, at /cam</div>
+          </div>
+        </div>
+        <div class="url-item">
+          <div>
             <div class="url-label">TD panel &mdash; live feed + camera buttons via Companion</div>
             <div class="url-value">${baseUrl}/td.html</div>
           </div>
@@ -336,6 +342,7 @@
     // so swap in the computer's LAN address once the server tells us it.
     function fillUrls(watchPort) {
       if (watchPort) {
+        document.getElementById('cam-url').textContent = `${location.protocol}//${new URL(baseUrl).hostname}:${watchPort}/cam`;
         document.getElementById('watch-url').textContent = `${location.protocol}//${new URL(baseUrl).hostname}:${watchPort}`;
       }
       document.getElementById('obs-source-url').textContent = `${baseUrl}/output.html`;

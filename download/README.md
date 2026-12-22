@@ -53,6 +53,14 @@ never stuck with it covering the desktop.
 Feed the output window's display into the ATEM and set up a **luma key** (black
 drops out). Green/chroma is selectable in Settings instead.
 
+## Camera op tally
+
+Camera ops open `http://<computer-ip>:3001/cam` on their phone and enter a name.
+On the TD panel, tap **Crew** and give each name its ATEM input. Their program
+feed then gets a red edge when that camera is live and a green one in preview.
+The tally is read straight from the ATEM (default `192.168.0.83`, changeable
+under **Crew**). Phones should have Auto-Lock set to Never during a show.
+
 ## Hotkeys
 
 These work anywhere on the computer, even when Telestrator is not focused:

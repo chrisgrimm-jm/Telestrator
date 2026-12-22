@@ -35,6 +35,10 @@ watchApp.get('/', sendWatchPage);
 watchApp.get('/watch.html', sendWatchPage);
 watchApp.get('/index.html', sendWatchPage);
 
+watchApp.get(['/cam', '/cam.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'cam.html'));
+});
+
 watchApp.get('/video/stream', (req, res) => mjpegHandler(req, res));
 
 // Just enough for the page to know whether a feed is live
@@ -534,6 +538,8 @@ function getLocalIP() {
   }
   return 'localhost';
 }
+
+require('./tally')({ app, watchWss });
 
 server.listen(PORT, '0.0.0.0', () => {
   const ip = getLocalIP();

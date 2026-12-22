@@ -1,6 +1,6 @@
 {
   "name": "telestrator",
-  "version": "1.3.1",
+  "version": "2.0.0",
   "description": "Telestrator overlay system for ATEM switcher",
   "main": "main.js",
   "scripts": {
@@ -9,6 +9,7 @@
     "dist": "electron-builder"
   },
   "dependencies": {
+    "atem-connection": "^3.11.1",
     "express": "^4.21.0",
     "ws": "^8.18.0"
   },
@@ -18,10 +19,12 @@
   },
   "build": {
     "appId": "com.jomboymedia.telestrator",
+    "npmRebuild": false,
     "productName": "Telestrator",
     "files": [
       "main.js",
       "server.js",
+      "tally.js",
       "public/**/*"
     ],
     "mac": {
@@ -35,6 +38,7 @@
       "entitlements": "build/entitlements.mac.plist",
       "entitlementsInherit": "build/entitlements.mac.plist",
       "extendInfo": {
+        "NSLocalNetworkUsageDescription": "Telestrator connects to the ATEM switcher for camera tally.",
         "NSCameraUsageDescription": "Telestrator needs camera access to read the capture card feed from the ATEM switcher.",
         "NSMicrophoneUsageDescription": "Telestrator does not record audio; this is required alongside camera access."
       }
